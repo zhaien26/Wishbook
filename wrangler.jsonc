@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "wishbook",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Any URL that is not a file serves the app, so /history and /import work on refresh.
+    "not_found_handling": "single-page-application",
+    // Only the import relay runs code; everything else is free static hosting.
+    "run_worker_first": ["/api/*"]
+  }
+}

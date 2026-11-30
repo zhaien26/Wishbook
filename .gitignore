@@ -1,0 +1,18 @@
+# Dependencies and build output
+node_modules
+dist
+coverage
+*.tsbuildinfo
+
+# Cloudflare local state and private settings
+.wrangler
+.dev.vars
+.env
+.env.*
+
+# Logs and editor/OS files
+*.log
+.DS_Store
+Thumbs.db
+.idea
+.vscode

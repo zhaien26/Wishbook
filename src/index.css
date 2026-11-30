@@ -1,0 +1,322 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/* Theme tokens. Dark is the default; [data-theme='light'] overrides.  */
+/* ------------------------------------------------------------------ */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #090b13;
+  --glow-a: rgb(99 102 241 / 0.22);
+  --glow-b: rgb(45 212 191 / 0.11);
+  --surface: #10131f;
+  --surface-2: #171b2c;
+  --surface-3: #212640;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.17);
+  --fg: #eef0fb;
+  --muted: #a9b0cc;
+  --faint: #8b93b5;
+  --accent: #8089ff;
+  --accent-strong: #6671ff;
+  --accent-soft: rgb(128 137 255 / 0.15);
+  --on-accent: #ffffff;
+  --r5: #ffc94d;
+  --r4: #c88cff;
+  --r3: #86b2ff;
+  --good: #4ade80;
+  --warn: #fbbf24;
+  --bad: #fb7185;
+  --b-character: #ff7a9c;
+  --b-weapon: #4cc3f5;
+  --b-standard: #3fdcae;
+  --b-chronicled: #8c95ff;
+  --b-beginner: #a3acc9;
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 14px 34px -14px rgb(0 0 0 / 0.6);
+  --dots: rgb(255 255 255 / 0.07);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f3f5fb;
+  --glow-a: rgb(99 102 241 / 0.13);
+  --glow-b: rgb(45 212 191 / 0.12);
+  --surface: #ffffff;
+  --surface-2: #f1f3fa;
+  --surface-3: #e5e8f3;
+  --line: rgb(18 24 60 / 0.09);
+  --line-strong: rgb(18 24 60 / 0.19);
+  --fg: #12172e;
+  --muted: #4b557a;
+  --faint: #636c8d;
+  --accent: #4350f0;
+  --accent-strong: #3340dc;
+  --accent-soft: rgb(67 80 240 / 0.1);
+  --on-accent: #ffffff;
+  --r5: #9a560a;
+  --r4: #7a35d6;
+  --r3: #2d62d6;
+  --good: #116b33;
+  --warn: #9a4507;
+  --bad: #be123c;
+  --b-character: #e11d5c;
+  --b-weapon: #0a83b8;
+  --b-standard: #0d9f78;
+  --b-chronicled: #5a63e6;
+  --b-beginner: #6b7596;
+  --shadow: 0 1px 2px rgb(18 24 60 / 0.05), 0 14px 30px -16px rgb(18 24 60 / 0.2);
+  --dots: rgb(18 24 60 / 0.07);
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Sora Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-r5: var(--r5);
+  --color-r4: var(--r4);
+  --color-r3: var(--r3);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Soft colour glows and a faint dot grid behind everything. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(52rem 34rem at 8% -8%, var(--glow-a), transparent 62%),
+      radial-gradient(44rem 30rem at 100% 4%, var(--glow-b), transparent 58%);
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(var(--dots) 1px, transparent 1.2px);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(to bottom, #000, transparent 55%);
+  }
+
+  /* Sora has tight word gaps; a little extra word-spacing keeps small headings readable. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    word-spacing: 0.08em;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+
+  button,
+  [role='button'],
+  summary {
+    cursor: pointer;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.9rem;
+    padding: 0.65rem 1.15rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    transition:
+      transform 0.15s ease,
+      background-color 0.15s ease,
+      filter 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+    color: var(--on-accent);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.25) inset,
+      0 10px 22px -10px var(--accent-strong);
+  }
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+  .btn-soft {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--fg);
+  }
+  .btn-soft:hover:not(:disabled) {
+    background: var(--surface-3);
+  }
+  .btn-ghost {
+    color: var(--muted);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--surface-2);
+    color: var(--fg);
+  }
+  .btn-danger {
+    background: color-mix(in oklab, var(--bad) 14%, transparent);
+    border: 1px solid color-mix(in oklab, var(--bad) 35%, transparent);
+    color: var(--bad);
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--bad) 22%, transparent);
+  }
+  .btn-sm {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.825rem;
+    border-radius: 0.75rem;
+  }
+
+  .input {
+    width: 100%;
+    border-radius: 0.9rem;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-2);
+    padding: 0.8rem 1rem;
+    color: var(--fg);
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  .input::placeholder {
+    color: var(--faint);
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+
+  dialog::backdrop {
+    background: rgb(4 6 14 / 0.62);
+    backdrop-filter: blur(5px);
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion                                                              */
+/* ------------------------------------------------------------------ */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rise {
+  animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .spin {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
